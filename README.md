@@ -20,7 +20,7 @@ After closing the game the location of the NPC's .cbb's is right in the BepInEx 
 
 <img width="971" height="492" alt="image" src="https://github.com/user-attachments/assets/ae5c5023-5a5f-4ba3-9384-4358b28e1df5" />
 
-This is the folder path where all the .cbb's you want to spawn should be !
+This is the folder path where all the extra droppable .cbb's you want to spawn should be !
 
 <img width="971" height="605" alt="image" src="https://github.com/user-attachments/assets/1ef2ee71-2c5e-4155-b556-bcba1fc3f55c" />
 

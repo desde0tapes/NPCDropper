@@ -4,3 +4,34 @@
 
 
 Drop any BRC Crewboom character on the spot! All with outfits and animations!
+
+### INSTALL INSTRUCTIONS
+
+Drop the NPCDropper folder in the plugins folder of your BepInEx profile.
+
+<img width="511" height="457" alt="image" src="https://github.com/user-attachments/assets/88a264b0-a6ea-45cb-acbb-3e4bdf7e312a" />
+
+<img width="720" height="607" alt="image" src="https://github.com/user-attachments/assets/b1f134a7-ede2-4d14-ae25-c5e8974ffc6a" />
+
+
+Run the game once so it creates the folder where the .cbb files will lay.
+
+After closing the game the location of the NPC's .cbb's is right in the BepInEx folder
+
+<img width="971" height="492" alt="image" src="https://github.com/user-attachments/assets/ae5c5023-5a5f-4ba3-9384-4358b28e1df5" />
+
+This is the folder path where all the .cbb's you want to spawn should be !
+
+<img width="971" height="605" alt="image" src="https://github.com/user-attachments/assets/1ef2ee71-2c5e-4155-b556-bcba1fc3f55c" />
+
+Run game and reference the name of the file (without the .cbb extension) in the field. 
+
+### HOW TO USE?
+
+Recommended to use with Configuration Manager.
+
+Press F1 to open Configuration Manager and search for NPCDropper.
+
+Press the default key bind or set your drop NPC button (Numpad9)
+
+Optional: Set the new character size feature, to scale your character drop ! 

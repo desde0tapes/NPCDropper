@@ -11,7 +11,7 @@ Drop the NPCDropper folder in the plugins folder of your BepInEx profile.
 
 <img width="511" height="457" alt="image" src="https://github.com/user-attachments/assets/88a264b0-a6ea-45cb-acbb-3e4bdf7e312a" />
 
-<img width="720" height="607" alt="image" src="https://github.com/user-attachments/assets/b1f134a7-ede2-4d14-ae25-c5e8974ffc6a" />
+<img width="967" height="606" alt="image" src="https://github.com/user-attachments/assets/3d67cbe1-c17f-4ffa-bcb6-bd02f6f75ee7" />
 
 
 Run the game once so it creates the folder where the .cbb files will lay.

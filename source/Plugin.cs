@@ -20,6 +20,7 @@ namespace NPCDropper
         private ConfigEntry<KeyCode> _dropHotkey;
         private ConfigEntry<string> _bundleDirectory;
         private ConfigEntry<string> _emoteName;
+        private ConfigEntry<bool> _hideBuiltInMoveStyles;
 
         // Scaling Configs
         private ConfigEntry<bool> _resizeEnabled;
@@ -72,6 +73,9 @@ namespace NPCDropper
 
             _emoteName = Config.Bind("General", "EmoteName", "softBounce1",
                 "The animation or emote string to play when dropping the NPC (e.g., sit, lieDown, softBounceX, crouchingIdle, or a Bunch of Emotes custom anim name).");
+
+            _hideBuiltInMoveStyles = Config.Bind("General", "Hide Built-In MoveStyles", true,
+                "Hide built-in character movestyle meshes (builtin_inlines, builtin_bmx, builtin_skate) on spawned NPCs to prevent clipping.");
 
             // Scaling Configs
             _resizeEnabled = Config.Bind("Scaling", "Enable Resizing", false, "Enable or disable custom scaling applied to dropped NPCs.");
@@ -351,6 +355,11 @@ namespace NPCDropper
                     }
                 }
 
+                if (_hideBuiltInMoveStyles.Value)
+                {
+                    HideBuiltInMoveStyles(npcInstance);
+                }
+
                 ApplyEmote(npcInstance, _emoteName.Value, player);
 
                 Logger.LogInfo($"Successfully dropped NPC: {charName} with Outfit {_outfitIndex.Value}");
@@ -358,6 +367,40 @@ namespace NPCDropper
             catch (Exception ex)
             {
                 Logger.LogError($"An error occurred while dropping the NPC: {ex.Message}");
+            }
+        }
+
+        private void HideBuiltInMoveStyles(GameObject npcInstance)
+        {
+            if (npcInstance == null) return;
+
+            string[] builtInNames =
+            {
+                "builtin_inlines",
+                "builtin_bmx",
+                "builtin_skate"
+            };
+
+            int hiddenCount = 0;
+            foreach (Transform child in npcInstance.GetComponentsInChildren<Transform>(true))
+            {
+                if (child == null) continue;
+
+                string lowerName = child.name.ToLowerInvariant();
+                foreach (string target in builtInNames)
+                {
+                    if (lowerName == target && child.gameObject.activeSelf)
+                    {
+                        child.gameObject.SetActive(false);
+                        hiddenCount++;
+                        break;
+                    }
+                }
+            }
+
+            if (hiddenCount > 0)
+            {
+                Logger.LogInfo($"Hid {hiddenCount} built-in movestyle object(s) on NPC.");
             }
         }
 
